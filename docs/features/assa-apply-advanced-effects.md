@@ -41,6 +41,11 @@ Some effects show their own settings next to the effect description in the list:
 
 ### Text Animation Effects
 
+These frames show six effects rendered with libass. Times are relative to the start of each caption.
+
+![Pop in/out, Blur in/out, Shake, Pulse, Slide up and Slide down at three points in time](../screenshots/assa-caption-animations.png)
+
+
 | Effect | Description |
 |--------|-------------|
 | **Typewriter** | Characters appear one-by-one as if being typed |
