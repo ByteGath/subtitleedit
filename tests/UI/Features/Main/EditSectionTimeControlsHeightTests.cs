@@ -184,7 +184,12 @@ public class EditSectionTimeControlsHeightTests
         var (window, vm) = CreateMainViewModel();
         try
         {
-            const string note = "Check the timing\r\nbefore the next camera cut";
+            // Leave enough room for the short note across different system fonts.
+            // Both notes exceed the old 25-character cutoff.
+            window.Width = 1560;
+            var note = showOriginal
+                ? "Check the timing\r\nagainst the original dialogue and leave enough space before the next speaker starts talking."
+                : "Check the time\r\non line 42.";
             var line = new SubtitleLineViewModel
             {
                 Text = "I will meet you at the station.",
@@ -205,7 +210,7 @@ public class EditSectionTimeControlsHeightTests
             var speed = Assert.Single(labels, t => t.Text == vm.EditTextCharactersPerSecond);
             var right = preview.TranslatePoint(new Point(preview.Bounds.Width, 0), grid)!.Value.X;
             Assert.True(right <= speed.TranslatePoint(default, grid)!.Value.X);
-            Assert.Equal("Check the timing before the next camera cut", preview.Text);
+            Assert.Equal(note.Replace("\r\n", " "), preview.Text);
             Assert.Equal(showOriginal, Assert.Single(preview.TextLayout.TextLines).HasCollapsed);
             Assert.False(Assert.Single(speed.TextLayout.TextLines).HasCollapsed);
             Assert.Equal(note, ToolTip.GetTip(preview));
