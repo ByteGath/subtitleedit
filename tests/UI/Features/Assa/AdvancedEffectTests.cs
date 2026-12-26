@@ -393,7 +393,9 @@ public class AdvancedEffectTests
         }
 
         Assert.Contains(@"\t(200,300,\fscx80\fscy80)", Apply(new AdvancedEffectPopInOut()));
-        Assert.Contains(@"\t(200,300,\blur8)", Apply(new AdvancedEffectBlurInOut()));
+        var blur = Apply(new AdvancedEffectBlurInOut());
+        Assert.Contains(@"\t(200,300,\blur8)", blur);
+        Assert.Contains(@"\bord0\t(80,100,\bord1)\t(200,220,\bord0)", blur);
         Assert.Contains(@"\t(250,300,\frz0)", Apply(new AdvancedEffectShake()));
         Assert.Contains(@"\t(150,300,\fscx100\fscy100)", Apply(new AdvancedEffectPulse()));
         var pulse = new AdvancedEffectPulse().ApplyEffect("", [MakeLine("Hello", 0, 1800)], 1280, 720, null);

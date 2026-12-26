@@ -372,6 +372,11 @@ public partial class AssaApplyAdvancedEffectViewModel : ObservableObject
         finally
         {
             _previewRunning = false;
+            // A failed render may have been superseded while awaiting the worker or file write.
+            if (_previewPending && !_closed)
+            {
+                RequestPreview();
+            }
         }
     }
 

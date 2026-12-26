@@ -59,7 +59,17 @@ public class AdvancedEffectBlurInOut : AdvancedEffectTextAnimation
     protected override string MakeTags(string header, SubtitleLineViewModel line, int durationMs)
     {
         var edge = Math.Min(350, durationMs / 3);
-        return $"\\blur8\\fad({edge},{edge})\\t(0,{edge},\\blur0)\\t({durationMs - edge},{durationMs},\\blur8)";
+        // With a border, libass blurs only the outline. Restore it for the sharp hold.
+        var style = CaptionWords.GetStyle(header, line);
+        var border = string.Empty;
+        if (style.BorderStyle == "1" && style.OutlineWidth > 0)
+        {
+            var ramp = Math.Max(1, edge / 5);
+            border = $"\\bord0\\t({edge - ramp},{edge},\\bord{AdvancedEffectUtil.Tag(style.OutlineWidth)})" +
+                     $"\\t({durationMs - edge},{durationMs - edge + ramp},\\bord0)";
+        }
+
+        return border + $"\\blur8\\fad({edge},{edge})\\t(0,{edge},\\blur0)\\t({durationMs - edge},{durationMs},\\blur8)";
     }
 }
 
