@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root fps="25" movie="program title" language="GBR:English (UK)" font="Arial" style="normal" size="48">
+  <reel start="" first="" last="">
+    <title start="00:00:01:050" end="00:00:02:080">First</title>
+    <title start="00:00:03:005" end="00:00:04:099">Second</title>
+  </reel>
+</root>
